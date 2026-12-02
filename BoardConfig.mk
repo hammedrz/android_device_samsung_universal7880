@@ -79,6 +79,9 @@ KERNEL_CROSS_COMPILE = CROSS_COMPILE="$(KERNEL_GCC_PATH)/aarch64-linux-androidke
 KERNEL_CC = CC="$(CCACHE_BIN) $(KERNEL_GCC_PATH)/aarch64-linux-androidkernel-gcc" LD="$(KERNEL_GCC_PATH)/aarch64-linux-androidkernel-ld"
 # Host tools use the LLVM flags LineageOS sets (lld, compiler-rt); GCC modules need -fno-pic.
 TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCC=clang HOSTCXX=clang++ CFLAGS_MODULE=-fno-pic
+# 3.18 links single-file host programs (fixdep, ...) without HOSTLDFLAGS, so
+# repeat LineageOS's host link flags for them; otherwise clang looks for libgcc.
+TARGET_KERNEL_ADDITIONAL_FLAGS += HOST_LOADLIBES="-fuse-ld=lld --rtlib=compiler-rt"
 
 # Health (vendor.lineage.health-service.default). Charging control uses Samsung
 # slate mode, which stops charging; fast charge toggles the MUIC AFC switch.
