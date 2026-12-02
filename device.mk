@@ -126,11 +126,24 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
+# Low-RAM build host: keep Soong from parsing trees this Exynos device never
+# builds (compatibility tests, Pixel and Qualcomm hardware). Needs
+# ALLOW_MISSING_DEPENDENCIES=true: test modules elsewhere reference these trees.
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -cts \
+    -test/cts-root \
+    -device/google \
+    -device/qcom \
+    -hardware/qcom \
+    hardware/qcom/wlan \
+    -vendor/qcom
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     bootable/deprecated-ota \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/qcom/wlan \
     hardware/qcom/wlan/legacy \
     hardware/samsung \
     hardware/lineage/interfaces/power-libperfmgr
@@ -146,17 +159,12 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.mapper@2.0-impl \
-    android.hardware.memtrack@1.0-impl \
     android.hardware.renderscript@1.0-impl \
     libhwc2on1adapter
 
 PRODUCT_PACKAGES += \
     libion \
     libfimg
-
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
 
 # libminijail
 PRODUCT_PACKAGES += \
@@ -195,9 +203,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += android.hardware.drm-service.widevine.universal7880
 
-# FastCharge
+# Health: LineageOS charging control and fast charge (configured in BoardConfig.mk)
 PRODUCT_PACKAGES += \
-    vendor.lineage.fastcharge@1.0-service.samsung
+    vendor.lineage.health-service.default
 
 # Gatekeeper
 PRODUCT_PACKAGES += \
@@ -282,7 +290,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth-service.universal7880 \
-    AntHalService-Soong \
     libbt-vendor
 
 # NFC
@@ -404,7 +411,7 @@ PRODUCT_PACKAGES += \
 
 # Livedisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service.universal7880
+    vendor.lineage.livedisplay-service.samsung-exynos
 
 # Sensors
 PRODUCT_PACKAGES += \
@@ -466,7 +473,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     gralloc.exynos5 \
     hwcomposer.universal7880 \
-    memtrack.exynos5 \
     libion_exynos \
     libexynosscaler \
     libexynosgscaler \

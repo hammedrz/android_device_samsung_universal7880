@@ -70,13 +70,33 @@ TARGET_LINUX_KERNEL_VERSION := 3.18
 TARGET_KERNEL_SOURCE := kernel/samsung/universal78X0-3.18
 TARGET_KERNEL_ADDITIONAL_FLAGS += PLATFORM_VERSION=$(PLATFORM_VERSION)
 
+# LineageOS 24 builds kernels with Clang only, but this 3.18 kernel still needs
+# GCC 4.9. kernel.mk keeps KERNEL_CC and KERNEL_CROSS_COMPILE when the device
+# sets them. All recursive: BUILD_TOP and CCACHE_BIN are only set later, by
+# vendor/lineage/config/BoardConfigKernel.mk.
+KERNEL_GCC_PATH = $(BUILD_TOP)/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin
+KERNEL_CROSS_COMPILE = CROSS_COMPILE="$(KERNEL_GCC_PATH)/aarch64-linux-androidkernel-"
+KERNEL_CC = CC="$(CCACHE_BIN) $(KERNEL_GCC_PATH)/aarch64-linux-androidkernel-gcc" LD="$(KERNEL_GCC_PATH)/aarch64-linux-androidkernel-ld"
+# Host tools use the LLVM flags LineageOS sets (lld, compiler-rt); GCC modules need -fno-pic.
+TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCC=clang HOSTCXX=clang++ CFLAGS_MODULE=-fno-pic
+
+# Health (vendor.lineage.health-service.default). Charging control uses Samsung
+# slate mode, which stops charging; fast charge toggles the MUIC AFC switch.
+# Real sysfs paths: the service domain then needs no symlink access.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/devices/battery/power_supply/battery/batt_slate_mode)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+$(call soong_config_set,lineage_health,fast_charge_node,/sys/devices/virtual/sec/switch/afc_disable)
+$(call soong_config_set,lineage_health,fast_charge_value_none,1)
+$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
+
 # Enable Treble on this device upgraded from a pre-Treble release.
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 # Manifest
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    vendor/lineage/config/device_framework_matrix.xml \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \
     $(DEVICE_PATH)/fm/aidl/framework_compatibility_matrix.xml
 

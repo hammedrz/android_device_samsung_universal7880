@@ -105,3 +105,7 @@ type proc_universal7880_swappiness, fs_type, proc_type;
 # Mali and ION memory accounting used by the legacy memtrack HAL.
 type debugfs_mali, fs_type, debugfs_type;
 type debugfs_ion, fs_type, debugfs_type;
+
+# Charging control (battery slate mode) and fast charge (MUIC AFC switch),
+# written by the LineageOS health HAL.
+type sysfs_universal7880_charging, fs_type, sysfs_type;

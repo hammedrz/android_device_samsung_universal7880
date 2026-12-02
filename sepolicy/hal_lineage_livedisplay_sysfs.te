@@ -8,3 +8,6 @@ allow hal_lineage_livedisplay_sysfs sysfs_mdnie:file rw_file_perms;
 
 # Preserve access to the separately labeled display scenario.
 allow hal_lineage_livedisplay_sysfs sysfs_mdnie_scenario:file rw_file_perms;
+
+# The upstream Exynos service (libbinder ProcessState) opens /dev/vndbinder.
+vndbinder_use(hal_lineage_livedisplay_sysfs)

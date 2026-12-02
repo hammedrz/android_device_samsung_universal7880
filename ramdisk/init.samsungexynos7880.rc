@@ -409,6 +409,8 @@ on boot
 # Switch Device
     chown system radio /sys/class/sec/switch/afc_set_voltage
     chown system radio /sys/class/sec/switch/vbus_value
+    # Fast charge toggle, written by the LineageOS health HAL (user system).
+    chown system system /sys/class/sec/switch/afc_disable
 
 # LPM mode for ccic
     chown system radio /sys/class/sec/ccic/lpm_mode
