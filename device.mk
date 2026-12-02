@@ -129,8 +129,10 @@ PRODUCT_COPY_FILES += \
 # Low-RAM build host: keep Soong from parsing trees this Exynos device never
 # builds (compatibility tests, Pixel and Qualcomm hardware). Needs
 # ALLOW_MISSING_DEPENDENCIES=true: test modules elsewhere reference these trees.
+# cts/libs/json stays: frameworks/base's protologtool uses its jsonlib.
 PRODUCT_SOURCE_ROOT_DIRS += \
     -cts \
+    cts/libs/json \
     -test/cts-root \
     -device/google \
     -device/qcom \
