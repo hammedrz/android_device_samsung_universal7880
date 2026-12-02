@@ -91,6 +91,7 @@ genfscon sysfs /devices/12c30000.mfc0/video9/name u:object_r:sysfs_video_codec:s
 # Board revision read by the modem boot daemon.
 genfscon sysfs /firmware/devicetree/base/model_info-system_rev -- u:object_r:sysfs_modem_board_revision:s0
 
-# Charging control and fast charge switches for the LineageOS health HAL.
-genfscon sysfs /devices/battery/power_supply/battery/batt_slate_mode u:object_r:sysfs_universal7880_charging:s0
-genfscon sysfs /devices/virtual/sec/switch/afc_disable u:object_r:sysfs_universal7880_charging:s0
+# Charging control for the LineageOS health HAL. The common Exynos policy
+# (device/samsung_slsi) labels other boards' slate mode nodes and afc_disable
+# the same way and lets the HAL write them.
+genfscon sysfs /devices/battery/power_supply/battery/batt_slate_mode u:object_r:sysfs_battery_writable:s0

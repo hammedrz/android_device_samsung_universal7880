@@ -228,7 +228,7 @@
 /sys/devices/battery/power_supply/battery/thermal_siop_level -- u:object_r:sysfs_battery_thermal:s0
 
 # Preserve the charging control label during restorecon.
-/sys/devices/battery/power_supply/battery/batt_slate_mode -- u:object_r:sysfs_universal7880_charging:s0
+/sys/devices/battery/power_supply/battery/batt_slate_mode -- u:object_r:sysfs_battery_writable:s0
 
 # Power and Touch HAL input controls. Input indices depend on probe order.
 /sys/devices/i2c@20/i2c-6/6-0020/input/input[0-9]+/enabled -- u:object_r:sysfs_touchscreen_writable:s0
