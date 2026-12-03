@@ -178,8 +178,8 @@ PRODUCT_PACKAGES += \
 
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health@2.1-impl \
-    android.hardware.health@2.1-service
+    android.hardware.health-service.samsung \
+    android.hardware.health-service.samsung-recovery
 
 # Camera
 PRODUCT_PACKAGES += \
@@ -325,7 +325,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio.service.universal7880 \
     android.hardware.audio@7.1-impl:32 \
     android.hardware.audio.effect@7.0-impl:32 \
-    android.hardware.bluetooth.audio@2.0-impl:32 \
+    android.hardware.bluetooth.audio-impl:32 \
     audio_amplifier.universal7880 \
     audio.primary.universal7880_32 \
     audio.bluetooth.default \

@@ -1,2 +1,2 @@
 # Read battery status and temperature while charging with Android shut down.
-allow charger { sysfs_batteryinfo sysfs_universal7880_battery_temp }:file { open read getattr };
+allow charger_type { sysfs_batteryinfo sysfs_universal7880_battery_temp }:file { open read getattr };

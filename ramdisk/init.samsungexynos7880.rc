@@ -511,11 +511,7 @@ on property:ro.debuggable=1
     write /sys/module/kgdboc/parameters/kgdboc ttyFIQ1
     write /sys/module/fiq_debugger/parameters/kgdb_enable 1
 
-# LPM
-service charger /system/bin/charger
-    class charger
-    critical
-    seclabel u:r:charger:s0
+# LPM: off-mode charging runs as vendor.charger from android.hardware.health-service.samsung.
 
 # Set watchdog timer to 30 seconds and pet it every 10 seconds to get a 20 second margin
 service watchdogd /system/bin/watchdogd 10 20
