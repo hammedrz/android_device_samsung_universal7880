@@ -39,3 +39,8 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := Galaxy A5/A7 (2017)
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
+
+# The 3.18 kernel has no userfaultfd, so ART cannot use the CMC collector.
+# Build for the read-barrier collector, or every preopted file is rejected
+# and recompiled on first boot.
+PRODUCT_ENABLE_UFFD_GC := false
