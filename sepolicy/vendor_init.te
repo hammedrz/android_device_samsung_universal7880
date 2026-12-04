@@ -19,6 +19,9 @@ set_prop(vendor_init, vendor_vibrator_config_prop)
 
 # Create the EFS compatibility symlinks during early init.
 allow vendor_init { vendor_efs_link ril_imei_link ril_serial_link }:lnk_file create;
+# At early-init /mnt and /mnt/vendor still carry the tmpfs label (init relabels
+# /mnt later), so adding the links needs write access to tmpfs directories.
+allow vendor_init tmpfs:dir { write add_name };
 
 # Assign the touchkey calibration files to the kernel worker.
 allow vendor_init factory_touchkey_efs_file:file setattr;
