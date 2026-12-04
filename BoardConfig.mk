@@ -236,3 +236,7 @@ TARGET_OTA_ASSERT_DEVICE := universal7880,a5y17lte,a5y17ltexx,a5y17ltecan,a5y17l
 TARGET_SAMSUNG_AUDIO_RIL_CLIENT_LIBRARY := //vendor/samsung/universal7880:libsecril-client
 TARGET_SAMSUNG_AUDIO_HEADER_LIBRARY := //$(DEVICE_PATH):libaudio_headers_universal7880
 include hardware/samsung/audio/config.mk
+
+# Only the HIDL gralloc 2.0 mapper exists for this device; Android 17 libui
+# requires gralloc 4+ unless this is set.
+$(call soong_config_set,libui,legacy_gralloc,true)
