@@ -239,4 +239,4 @@ include hardware/samsung/audio/config.mk
 
 # Only the HIDL gralloc 2.0 mapper exists for this device; Android 17 libui
 # requires gralloc 4+ unless this is set.
-$(call soong_config_set,libui,legacy_gralloc,true)
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
