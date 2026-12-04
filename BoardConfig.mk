@@ -240,3 +240,7 @@ include hardware/samsung/audio/config.mk
 # Only the HIDL gralloc 2.0 mapper exists for this device; Android 17 libui
 # requires gralloc 4+ unless this is set.
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
+
+# Samsung camera, codec and TEE blobs allocate through the classic /dev/ion ABI.
+# Without this, Android 17 builds libion as a stub whose calls all return -1.
+$(call soong_config_set_bool,libion,legacy_impl,true)
