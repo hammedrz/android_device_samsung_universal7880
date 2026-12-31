@@ -44,6 +44,10 @@ $(INSTALLED_RECOVERYIMAGE_TARGET): $(recoveryimage-deps) $(INSTALLED_DTIMAGE_TAR
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
 	@echo "Made recovery image: $@"
 
-# Keep recovery small enough for the bootloader while boot uses gzip.
+# Keep recovery small enough for the bootloader while boot uses gzip. Make passes
+# target-specific variables on to prerequisites, and recovery depends on the boot
+# ramdisk, so pin that one to gzip.
+$(INSTALLED_RAMDISK_TARGET): COMPRESSION_COMMAND := $(GZIP)
+$(INSTALLED_RAMDISK_TARGET): $(GZIP)
 $(recovery_ramdisk): COMPRESSION_COMMAND := $(XZ) -f -c --check=crc32 --lzma2=dict=32MiB
 $(recovery_ramdisk): $(XZ)
